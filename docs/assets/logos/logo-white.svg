@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none" role="img" aria-label="AcruX logo">
+  <title>AcruX</title>
+  <!-- Outer diamond -->
+  <path
+    d="M50 6 L94 50 L50 94 L6 50 Z"
+    stroke="#FFFFFF"
+    stroke-width="6.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Cardinal star rays -->
+  <path
+    d="M50 25.36 L50 74.64 M25.36 50 L74.64 50"
+    stroke="#FFFFFF"
+    stroke-width="5.4"
+    stroke-linecap="round"
+  />
+  <!-- Subtle diagonal rays -->
+  <path
+    d="M35.71 35.71 L64.29 64.29 M64.29 35.71 L35.71 64.29"
+    stroke="#FFFFFF"
+    stroke-opacity="0.72"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <!-- Center star dot -->
+  <circle cx="50" cy="50" r="6.8" fill="#FFFFFF" />
+</svg>

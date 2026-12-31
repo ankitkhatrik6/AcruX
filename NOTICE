@@ -1,0 +1,32 @@
+AcruX
+Copyright 2026 Ankit Khatri KC (@ankitkhatrik6)
+
+This product includes software developed by Ankit Khatri KC (AcruX by Auren),
+licensed under the Apache License, Version 2.0. See the LICENSE file for terms.
+
+Third-Party Model Weights Notice
+--------------------------------
+AcruX does NOT bundle AI model weights inside its APK or source repository.
+When downloaded by the user at runtime from Hugging Face, the weights below
+remain separate from AcruX source code and are governed solely by their own
+license:
+
+  - Qwen2.5-Coder-3B-Instruct (Q4_K_M GGUF)
+    Source:  https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF
+    Pinned revision: f74adce6aa16316c625447af059dbebe4983757c
+    License: Qwen Research License (Alibaba Cloud / Qwen Team)
+    Full license: https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE
+
+Open-Source Libraries & Assets
+------------------------------
+Full license texts for every included component are viewable inside the app
+under Settings -> About AcruX -> Open source licenses:
+
+  - llama.cpp — MIT License (ggml-org)
+  - llama-android / llama-kotlin (6.0.0) — MIT License (Bernard Ladenthin)
+  - PdfBox-Android (2.0.27.0) — Apache License 2.0 (Tom Roush / ASF)
+  - OkHttp (4.10.0) — Apache License 2.0 (Square, Inc.)
+  - Moshi (1.15.2) — Apache License 2.0 (Square, Inc.)
+  - AndroidX, Jetpack Compose & Material 3 — Apache License 2.0 (AOSP)
+  - Kotlin & kotlinx.coroutines — Apache License 2.0 (JetBrains s.r.o.)
+  - Space Grotesk, Plus Jakarta Sans & JetBrains Mono — SIL OFL 1.1
