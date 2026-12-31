@@ -1,93 +1,195 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/logo-white.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/logos/logo-dark.svg" />
-    <img src="docs/assets/logos/logo-dark.svg" alt="AcruX logo" width="88" height="88" />
-  </picture>
 
-  <h1>AcruX</h1>
-  <p><strong>A private, offline-first AI workspace for Android.</strong></p>
-  <p>Built by <a href="https://github.com/ankitkhatrik6">Ankit Khatri KC</a> · Auren</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg" />
+  <img src="docs/assets/banner-light.svg" alt="AcruX: intelligence without the cloud" width="100%" />
+</picture>
 
-  <p>
-    <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img alt="Android CI" src="https://img.shields.io/github/actions/workflow/status/ankitkhatrik6/AcruX/android-ci.yml?branch=main&label=Android%20CI&style=flat-square&color=111111" /></a>
-    <a href="https://github.com/ankitkhatrik6/AcruX/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?display_name=tag&style=flat-square&color=111111" /></a>
-    <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-111111?style=flat-square" /></a>
-    <img alt="Android 9 and later" src="https://img.shields.io/badge/Android-9%2B-111111?style=flat-square" />
-    <img alt="On-device inference" src="https://img.shields.io/badge/inference-on--device-111111?style=flat-square" />
-  </p>
+<p><strong>A private, offline-first AI workspace for Android.</strong><br />
+Chat, study and code with a 3B language model that runs entirely on your phone.</p>
+
+<p>
+  <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img alt="Android CI" src="https://img.shields.io/github/actions/workflow/status/ankitkhatrik6/AcruX/android-ci.yml?branch=main&label=CI&style=flat-square&color=111111" /></a>
+  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?style=flat-square&color=111111" /></a>
+  <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-111111?style=flat-square" />
+  <img alt="ARM64" src="https://img.shields.io/badge/ABI-arm64--v8a-111111?style=flat-square" />
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-111111?style=flat-square" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><strong>Download APK</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#build-from-source">Build</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
+
 </div>
 
 ---
 
-AcruX is a Jetpack Compose Android app for running language models directly on your device. It uses `llama.cpp` through the `llama-android` runtime and keeps prompts, conversations, and imported documents on-device. No inference API key or account is needed.
+## Overview
+
+AcruX puts a capable assistant in your pocket without putting your data on someone else’s server. After a one-time model download it works in airplane mode: no account, no API key, no subscription, no telemetry.
+
+Inference runs on the CPU through `llama.cpp`. The app is built to behave well on real phones, with memory checks before loading, thermal profiles, and explicit token budgeting so long chats and documents stay inside the context window.
 
 ## Features
 
-- Local model download with size and SHA-256 verification
-- On-device chat with performance and context controls
-- Markdown, syntax-highlighted code, and math rendering
-- Local TXT and PDF import with context-aware document excerpts
-- Conversation and settings storage in app-private files
-- Dark and light themes with locally bundled fonts
-- In-app open-source license viewer
+| | |
+| :--- | :--- |
+| **On-device chat** | Streaming replies with stop, regenerate, and edit-and-resend. Generation continues while you move between screens. |
+| **Rich rendering** | Markdown with tables, syntax-highlighted code, and LaTeX-style math with stacked fractions, drawn natively in Compose. |
+| **Local documents** | Attach PDF, TXT, Markdown or CSV files. Text is extracted and stored on the device. |
+| **Chat library** | Search, pin and rename conversations. |
+| **Performance control** | Cool, Balanced and Fast profiles, plus context size, reply length, CPU threads and sampling settings. |
+| **Verified model install** | Pausable, resumable download, checked by exact size and SHA-256 before installation. |
+| **Design** | Pitch Black, Light and System themes with bundled fonts. |
 
-## Architecture
+## Getting started
+
+**You need** an ARM64 phone on Android 9 (API 28) or newer, about **2.5 GB of free storage** for the model and safety margin, and an internet connection for the first download only. At least **2.6 GB of free RAM** is recommended.
+
+1. Download the APK from the [latest release](https://github.com/ankitkhatrik6/AcruX/releases/latest) (about 21 MB for v0.1.0).
+2. Install it, allowing installation from your browser or file manager if Android asks.
+3. Download the model inside the app (about 2.1 GB). Wi-Fi is recommended.
+4. Start chatting. You can now go fully offline.
+
+## How it works
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/architecture-light.svg" />
-    <img src="docs/architecture-light.svg" alt="AcruX local inference architecture" width="100%" />
+    <img src="docs/architecture-light.svg" alt="AcruX local inference pipeline" width="100%" />
   </picture>
 </p>
 
+### Context budgeting
+
+A small on-device context window is the scarcest resource, so every prompt is assembled deliberately:
+
+1. Space is reserved for the reply, up to half of the context window.
+2. The system instruction and your latest message are accounted for first. The latest message is clipped only if it cannot fit at all.
+3. Attached documents get at most 55% of what remains.
+4. Earlier turns are added newest first until the budget is full.
+
+> [!NOTE]
+> Document context is taken **in order from the start of each file**. AcruX does not yet do semantic search, so content deep inside a long document may not reach the model.
+
+### Memory guard
+
+| Free RAM at load | Context window used |
+| :--- | :--- |
+| 2.6 GB or more | Your setting (up to 4,096) |
+| 1.4 to 2.6 GB | Capped at 2,048 |
+| Under 1.4 GB, or Android reports low memory | Capped at 1,024 |
+
+Loading is refused when Android reports low memory and less than 600 MB is free. If a load fails for lack of memory at a larger context, AcruX retries at 1,024.
+
+### Performance profiles
+
+| Profile | Max threads | Batch / micro-batch | Best for |
+| :--- | :---: | :---: | :--- |
+| **Cool** | 2 | 192 / 96 | Battery and long sessions (context capped at 1,024) |
+| **Balanced** (default) | 4 | 384 / 192 | Everyday use |
+| **Fast** | 4 | 512 / 256 | A cool or plugged-in device |
+
+With threads set to Auto, AcruX reads each core’s maximum frequency and, where possible, pins inference to the faster cores.
+
 ## Model
 
-AcruX does not include model weights in the source repository or APK. The app can download the pinned `Qwen2.5-Coder-3B-Instruct` GGUF model and verifies its size and SHA-256 digest before use.
+Model weights are **not** included in this repository or the APK.
 
 | Property | Value |
-| --- | --- |
-| Model | `Qwen2.5-Coder-3B-Instruct` (`Q4_K_M`) |
-| Source | [Qwen GGUF repository](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF) |
+| :--- | :--- |
+| Model | `Qwen2.5-Coder-3B-Instruct`, `Q4_K_M` GGUF |
+| Source | [Qwen on Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF) |
 | Revision | `f74adce6aa16316c625447af059dbebe4983757c` |
-| File size | 2,104,932,800 bytes (~1.96 GB) |
+| Size | 2,104,932,800 bytes (about 2.1 GB) |
 | SHA-256 | `724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7` |
-| Model license | Qwen Research License; separate from the app license |
-
-## Download
-
-Install the latest signed APK from [GitHub Releases](https://github.com/ankitkhatrik6/AcruX/releases). The app targets ARM64 Android devices running Android 9 (API 28) or newer.
-
-## Build and release
-
-GitHub Actions builds and tests the app on pushes and pull requests. Each run publishes a debug APK artifact for download. To publish a signed release, push a version tag such as `v1.0.1`, or start the Android release workflow manually with a version tag.
-
-Add these repository secrets under **Settings → Secrets and variables → Actions** before running a signed release:
-
-| Secret | Description |
-| --- | --- |
-| `KEYSTORE_BASE64` | Base64-encoded upload keystore |
-| `STORE_PASSWORD` | Keystore password |
-| `KEY_PASSWORD` | Password for the `upload` alias |
-
-The release workflow creates `AcruX-vX.Y.Z.apk` and attaches it to the matching GitHub Release. No API key or `.env` file is required to build AcruX.
-
-## Project structure
-
-```text
-app/                 Android application source and resources
-docs/                Architecture, benchmarks, and project artwork
- .github/workflows/   Continuous integration and release automation
-gradle/              Gradle version catalog and wrapper
-```
+| License | [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE), separate from the app license |
 
 ## Privacy
 
-Prompts, responses, chat history, and imported document content remain on the device. Network access is used for the optional model download. AcruX does not use cloud inference, accounts, advertising, or analytics.
+- Prompts, replies, chat history and documents stay in app-private storage.
+- The network is used to download the model. There is no cloud inference, account, advertising or analytics.
+- Cleartext traffic is disabled and Android backup is turned off (`allowBackup="false"`).
+- Permissions are limited to `INTERNET` and `ACCESS_NETWORK_STATE`.
 
-## License and attribution
+Because backup is off, uninstalling AcruX removes your chats, documents and model.
 
-The AcruX application source is licensed under the [Apache License 2.0](LICENSE). Model weights and third-party components retain their own licenses; see [`NOTICE`](NOTICE) and the in-app open-source license viewer.
+## Limitations
 
-Copyright © 2026 Ankit Khatri KC.
+- A 3B model can state wrong facts, make math errors and write buggy code. Verify anything important.
+- Scanned PDFs are not supported because there is no OCR.
+- Imports are limited to 25 MB per file, and only the first 180,000 characters are indexed.
+- Speed and heat vary considerably between devices.
+
+## Build from source
+
+**Requirements:** JDK 21, Android SDK Platform 37.0 and Build Tools 37.0.0.
+
+```bash
+git clone https://github.com/ankitkhatrik6/AcruX.git
+cd AcruX
+
+# The debug keystore is not committed, so create one first
+keytool -genkeypair -v -keystore debug.keystore \
+  -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+  -storepass android -keypass android \
+  -dname "CN=Android Debug,O=Android,C=US"
+
+./gradlew :app:testDebugUnitTest   # JVM and Robolectric tests
+./gradlew :app:assembleDebug       # app/build/outputs/apk/debug/
+```
+
+No `.env` file or API key is needed.
+
+### Tech stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Language and UI | Kotlin, Jetpack Compose, Material 3, Navigation Compose |
+| Inference | `llama.cpp` via `net.ladenthin:llama-android` / `llama-kotlin` 6.0.0 |
+| Storage | Atomic JSON / JSONL files, Moshi |
+| Documents | PdfBox-Android |
+| Networking | OkHttp |
+| Testing | JUnit, Robolectric, Compose UI Test |
+
+### Project structure
+
+```text
+app/src/main/java/com/acrux/ai/
+├── data/        Models, documents, download and storage
+├── di/          Dependency container
+├── engine/      Inference, context budgeting, output filtering
+└── ui/          Screens, components, navigation, theme, view model
+app/src/test/    Unit and Robolectric tests
+docs/            Diagrams and artwork
+.github/         CI and release workflows
+```
+
+## Releasing
+
+Every push and pull request to `main` runs the tests and uploads a debug APK. Pushing a `v*` tag builds a signed APK and publishes a GitHub Release:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Set these repository secrets first under **Settings → Secrets and variables → Actions**:
+
+| Secret | Description |
+| :--- | :--- |
+| `KEYSTORE_BASE64` | Base64-encoded release keystore, using key alias `upload` |
+| `STORE_PASSWORD` | Keystore password |
+| `KEY_PASSWORD` | Key password |
+
+## License
+
+AcruX source code is licensed under the [Apache License 2.0](LICENSE). Model weights and third-party components keep their own licenses; see [`NOTICE`](NOTICE) and the in-app license viewer.
+
+<div align="center">
+<sub>Copyright © 2026 <a href="https://ankitkhatri.me">Ankit Khatri KC</a> · AcruX by Auren</sub>
+</div>
