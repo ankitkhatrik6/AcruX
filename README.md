@@ -26,8 +26,8 @@ Chat, study and code with a 3B language model that runs entirely on your phone.<
 </p>
 
 <p>
-  <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img src="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml/badge.svg?branch=main" alt="Android CI status" /></a>
-  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><img src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?style=flat-square&label=release&labelColor=0A0A0A&color=333333" alt="Latest release" /></a>
+  <!-- <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img src="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml/badge.svg?branch=main" alt="Android CI status" /></a>
+  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><img src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?style=flat-square&label=release&labelColor=0A0A0A&color=333333" alt="Latest release" /></a> -->
 </p>
 
 <p>
