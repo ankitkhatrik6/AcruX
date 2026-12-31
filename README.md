@@ -9,15 +9,28 @@
 Chat, study and code with a 3B language model that runs entirely on your phone.</p>
 
 <p>
-  <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img alt="Android CI" src="https://img.shields.io/github/actions/workflow/status/ankitkhatrik6/AcruX/android-ci.yml?branch=main&label=CI&style=flat-square&color=111111" /></a>
-  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?style=flat-square&color=111111" /></a>
-  <img alt="Android 9+" src="https://img.shields.io/badge/Android-9%2B-111111?style=flat-square" />
-  <img alt="ARM64" src="https://img.shields.io/badge/ABI-arm64--v8a-111111?style=flat-square" />
-  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-111111?style=flat-square" /></a>
+  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/download-dark.svg" />
+      <img src="docs/assets/badges/download-light.svg" alt="Download APK" height="46" />
+    </picture>
+  </a>
 </p>
 
 <p>
-  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><strong>Download APK</strong></a> ·
+  <img src="docs/assets/badges/android.svg" alt="Android 9 and later" height="30" />
+  <img src="docs/assets/badges/kotlin.svg" alt="Kotlin and Jetpack Compose" height="30" />
+  <img src="docs/assets/badges/engine.svg" alt="Powered by llama.cpp" height="30" />
+  <img src="docs/assets/badges/inference.svg" alt="On-device inference" height="30" />
+  <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="Apache 2.0 license" height="30" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml"><img src="https://github.com/ankitkhatrik6/AcruX/actions/workflows/android-ci.yml/badge.svg?branch=main" alt="Android CI status" /></a>
+  <a href="https://github.com/ankitkhatrik6/AcruX/releases/latest"><img src="https://img.shields.io/github/v/release/ankitkhatrik6/AcruX?style=flat-square&label=release&labelColor=0A0A0A&color=333333" alt="Latest release" /></a>
+</p>
+
+<p>
   <a href="#features">Features</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#build-from-source">Build</a> ·
@@ -76,6 +89,13 @@ A small on-device context window is the scarcest resource, so every prompt is as
 > [!NOTE]
 > Document context is taken **in order from the start of each file**. AcruX does not yet do semantic search, so content deep inside a long document may not reach the model.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/memory-budget-dark.svg" />
+    <img src="docs/memory-budget-light.svg" alt="Token context budget and memory floor" width="100%" />
+  </picture>
+</p>
+
 ### Memory guard
 
 | Free RAM at load | Context window used |
@@ -94,6 +114,13 @@ Loading is refused when Android reports low memory and less than 600 MB is free.
 | **Balanced** (default) | 4 | 384 / 192 | Everyday use |
 | **Fast** | 4 | 512 / 256 | A cool or plugged-in device |
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks-dark.svg" />
+    <img src="docs/benchmarks-light.svg" alt="Inference profile parameters and APK size" width="100%" />
+  </picture>
+</p>
+
 With threads set to Auto, AcruX reads each core’s maximum frequency and, where possible, pins inference to the faster cores.
 
 ## Model
@@ -105,7 +132,7 @@ Model weights are **not** included in this repository or the APK.
 | Model | `Qwen2.5-Coder-3B-Instruct`, `Q4_K_M` GGUF |
 | Source | [Qwen on Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF) |
 | Revision | `f74adce6aa16316c625447af059dbebe4983757c` |
-| Size | 2,104,932,800 bytes (about 2.1 GB) |
+| Size | 2,104,932,800 bytes (1.96 GiB, about 2.1 GB) |
 | SHA-256 | `724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7` |
 | License | [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE), separate from the app license |
 

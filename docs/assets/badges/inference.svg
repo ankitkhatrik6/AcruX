@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="30" viewBox="0 0 197 30" role="img" aria-label="INFERENCE: ON-DEVICE">
+<rect x=".5" y=".5" width="196" height="29" rx="7" fill="#0A0A0A" stroke="#3A3A3A"/>
+<path d="M14 10l5 5-5 5-5-5Z" fill="none" stroke="#FAFAFA" stroke-width="1.4"/>
+<text x="26" y="19" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#9A9A9A" textLength="73" lengthAdjust="spacingAndGlyphs">INFERENCE</text>
+<path d="M107 7v16" stroke="#3A3A3A"/>
+<text x="119" y="19" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" fill="#FAFAFA" textLength="67" lengthAdjust="spacingAndGlyphs">ON-DEVICE</text>
+</svg>
